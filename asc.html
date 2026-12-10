@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup Battery Systems for an Ambulatory Surgery Center: Code Review & Commercial UL 9540 Comparison | Backup Battery Review</title>
+<meta name="description" content="Surgery Center Backup">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d2321;--muted:#5d6763;--line:#dcd8cf;--accent:#1f5f8b;--accent2:#2f7d5b;--warn:#a5520f;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--fg:#e6e9e7;--muted:#9aa5a0;--line:#2c3431;--accent:#7db7de;--accent2:#7cc4a2;--warn:#e2a066;--card:#1b201f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif}
+header.site{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;gap:1.25rem;align-items:baseline;flex-wrap:wrap;padding:.8rem 1.25rem}
+header.site a.brand{font:600 1.05rem/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);text-decoration:none;letter-spacing:.01em}
+nav a{font:500 .92rem ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-decoration:none;margin-right:1rem}
+nav a.active,nav a:hover{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto}
+main{padding:1.5rem 1.25rem 4rem}
+article{max-width:1180px}
+h1,h2,h3{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.25;letter-spacing:-.01em}
+h1{font-size:2rem;margin:.5rem 0 1rem}
+h2{font-size:1.4rem;margin:2.4rem 0 .8rem;padding-top:.6rem;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:78ch}
+a{color:var(--accent)}
+hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(127,127,127,.12);padding:.1em .3em;border-radius:3px}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.5rem;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font:.86rem/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+th,td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{background:rgba(127,127,127,.08);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid var(--warn);color:var(--muted)}
+.lede{font-size:1.1rem;color:var(--muted);max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;margin:2rem 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.25rem 1.4rem}
+.card h2{border:0;margin:0 0 .4rem;padding:0;font-size:1.2rem}
+.card p{margin:.4rem 0}
+.card a.go{display:inline-block;margin-top:.6rem;font:600 .95rem ui-sans-serif,system-ui,sans-serif;text-decoration:none}
+.tag{display:inline-block;font:600 .72rem ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--accent2)}
+.note{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem;margin-top:3rem}
+footer{border-top:1px solid var(--line);color:var(--muted);font:.85rem ui-sans-serif,system-ui,sans-serif;padding:1.2rem 1.25rem}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Backup Battery Review</a>
+<nav><a href="index.html">Overview</a><a href="asc.html" class="active">Surgery Center Backup</a><a href="residential.html">Residential Comparison</a></nav>
+</div></header>
+<main><div class="wrap">
+<article><h1 id="backup-battery-systems-for-an-ambulatory-surgery-center-code-review--commercial-ul-9540-comparison">Backup Battery Systems for an Ambulatory Surgery Center: Code Review &amp; Commercial UL 9540 Comparison</h1>
+<p><strong>Reference site:</strong> Oculus Surgery Center, LLC — 214 W 1500 S, Ste 200, Bountiful, UT 84010 (same building as Utah Eye Centers, Ste 300). Utility: Rocky Mountain Power.</p>
+<p><em>Prepared December 9, 2026. This is a planning-level review. It is not an engineering design or legal opinion. Prices change frequently, and most commercial systems are sold by quote only.</em></p>
+<hr />
+<h2 id="1-bottom-line">1. Bottom Line</h2>
+<ol type="1">
+<li><p><strong>For a Utah-licensed ASC, a battery cannot legally replace the emergency generator.</strong> Utah's ASC construction rule requires an <strong>on-site emergency generator</strong> (<a href="https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R432-13-5" rel="noopener" target="_blank">Utah R432-13-5</a>). The operating rule repeats the requirement and sets generator testing intervals (<a href="https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R432-500-26" rel="noopener" target="_blank">R432-500-26</a>). Two federal pathways allow battery-supplied emergency power for ASCs:</p>
+<ul>
+<li>CMS S&amp;C 07-21 allows batteries in ASCs only if they meet every Type 1 EES requirement and comply with NEC Article 700 and NFPA 111. CMS itself expects most ASCs will still need a generator (<a href="https://cms.gov/Medicare/Provider-Enrollment-and-Certification/SurveyCertificationGenInfo/Downloads/SCLetter07-21.pdf" rel="noopener" target="_blank">CMS S&amp;C 07-21</a>).</li>
+<li>CMS QSO-23-11 is a categorical waiver that allows NFPA 99-2021 alternate sources (battery, fuel cell, health-care microgrid) without a generator (<a href="https://www.cms.gov/files/document/qso-23-11-lsc.pdf" rel="noopener" target="_blank">CMS QSO-23-11</a>).</li>
+</ul>
+<p>Neither pathway overrides the Utah <strong>licensing</strong> requirement unless the state grants a variance.</p></li>
+<li><p><strong>The ASC must have a Type 1 essential electrical system (EES).</strong> Utah requires every licensed ASC to be equipped for general anesthesia (<a href="https://dlbc.utah.gov/wp-content/uploads/R432-13.pdf" rel="noopener" target="_blank">R432-13-3</a>). CMS (through NFPA 99-2012) requires a Type 1 EES wherever general anesthesia or electrical life support is used (<a href="https://cms.gov/Medicare/Provider-Enrollment-and-Certification/SurveyCertificationGenInfo/Downloads/SCLetter07-21.pdf" rel="noopener" target="_blank">CMS S&amp;C 07-21</a>; <a href="https://jointcommission.org/standards/standard-faqs/home-care/environment-of-care-ec/000001254" rel="noopener" target="_blank">Joint Commission FAQ</a>). This holds even though most cataract cases run under topical anesthesia or MAC.</p></li>
+<li><p><strong>Where a battery does add value.</strong> It works as a <em>supplement</em> to the generator:</p>
+<ul>
+<li><strong>Zero-interruption ride-through</strong> for operating-room equipment. The generator/ATS path is allowed up to 10 seconds to restore power; a dropout mid-phaco is the real clinical risk.</li>
+<li><strong>Generator-hybrid operation</strong> to reduce generator run hours and fuel during long outages.</li>
+<li><strong>Demand-charge reduction</strong> on the commercial tariff.</li>
+<li><strong>Resilience for non-EES loads</strong> such as HVAC, clinic, and IT.</li>
+</ul>
+<p>Those uses determine the right products, which are listed in Section 5.</p></li>
+</ol>
+<hr />
+<h2 id="2-what-is-known-vs-unknown-about-the-facility">2. What Is Known vs. Unknown About the Facility</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entity</td>
+<td>Oculus Surgery Center, LLC. Ophthalmology ASC; NPI enumerated Oct 2024 (<a href="https://npiscan.com/npi/1982423943" rel="noopener" target="_blank">NPIScan</a>, <a href="https://incerto.ai/health/ascs/oculus-surgery-center-llc-8927" rel="noopener" target="_blank">Incerto</a>)</td>
+</tr>
+<tr class="even">
+<td>Affiliation</td>
+<td>Mailing address is 4360 Washington Blvd, Ogden, the Utah Eye Centers–Mount Ogden address (<a href="https://npiscan.com/npi/1982423943" rel="noopener" target="_blank">NPIScan</a>, <a href="https://doctors.intermountainhealth.org/specialty/Comprehensive%20Ophthalmology/near/Bountiful%2C%20UT" rel="noopener" target="_blank">Intermountain directory</a>). This suggests a common owner or operator with Utah Eye Centers (Ste 300)</td>
+</tr>
+<tr class="odd">
+<td>Minimum ORs</td>
+<td>Utah requires ≥ 2 Class C operating rooms (<a href="https://dlbc.utah.gov/wp-content/uploads/R432-13.pdf" rel="noopener" target="_blank">R432-13-3</a>)</td>
+</tr>
+<tr class="even">
+<td><strong>Unknown — needed before sizing</strong></td>
+<td>(a) Existing generator: size (kW), fuel, and whether it is shared with Ste 300; (b) service voltage (208Y/120 vs 480Y/277); (c) 12 months of RMP 15-minute interval data; (d) EES load list (life safety / critical / equipment branches); (e) whether OR HVAC is on the equipment branch; (f) the landlord's position on a pad-mounted battery cabinet</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-regulatory-framework-utah-asc">3. Regulatory Framework (Utah ASC)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Requirement</th>
+<th>Source</th>
+<th>Effect on a battery</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>On-site emergency generator required</td>
+<td><a href="https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R432-13-5" rel="noopener" target="_blank">R432-13-5(3)</a>; <a href="https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R432-500-26" rel="noopener" target="_blank">R432-500-26</a></td>
+<td>Battery can only supplement the generator</td>
+</tr>
+<tr class="even">
+<td>CMS Conditions for Coverage incorporate <strong>NFPA 99-2012</strong> and <strong>NFPA 101-2012</strong></td>
+<td><a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-416/subpart-C/section-416.44" rel="noopener" target="_blank">42 CFR 416.44</a></td>
+<td>Type 1 EES with life safety, critical, and equipment branches</td>
+</tr>
+<tr class="odd">
+<td>Batteries allowed as the EES source only if they meet all Type 1 requirements plus NEC 700 and NFPA 111</td>
+<td><a href="https://cms.gov/Medicare/Provider-Enrollment-and-Certification/SurveyCertificationGenInfo/Downloads/SCLetter07-21.pdf" rel="noopener" target="_blank">CMS S&amp;C 07-21</a></td>
+<td>Federally possible, but impractical at ASC scale and blocked by Utah rule</td>
+</tr>
+<tr class="even">
+<td>Categorical waiver to NFPA 99-2021: battery, fuel cell, or microgrid permitted without a generator</td>
+<td><a href="https://www.cms.gov/files/document/qso-23-11-lsc.pdf" rel="noopener" target="_blank">CMS QSO-23-11</a></td>
+<td>Requires formal election, a commissioning plan, recommissioning every 5 years, and a dedicated 90-minute backup for the microgrid controller. Utah licensing would still need a variance</td>
+</tr>
+<tr class="odd">
+<td>Fire code: <strong>2021 IFC</strong> (Utah State Fire Code)</td>
+<td><a href="https://firemarshal.utah.gov/applications-and-forms/current-code-books/" rel="noopener" target="_blank">Utah State Fire Marshal</a></td>
+<td>IFC §1207 applies to lithium-ion ESS <strong>&gt; 20 kWh</strong> (<a href="https://www.AustinTexas.gov/sites/default/files/files/Fire/Prevention/Plans_Review/79189736_Stationary%20LiB%20ESS%20Plan%20Review%20Submittal_10172023.pdf" rel="noopener" target="_blank">Austin FD summary of 2021 IFC</a>). Nonresidential units are limited to <strong>50 kWh</strong> with 3 ft spacing unless UL 9540A data supports otherwise (<a href="https://msc.ul.com/news/ul-9540-energy-storage-system-ess-requirements-evolving-meet-industry-and-regulatory-needs" rel="noopener" target="_blank">UL</a>). Indoor ESS rooms need rated separation, and 600 kWh is the indoor maximum quantity that triggers further review</td>
+</tr>
+<tr class="even">
+<td>One transfer switch is permitted if the EES load is ≤ 150 kVA</td>
+<td>NFPA 99 (<a href="https://www.ecmweb.com/design/article/20894144/ambulatory-surgical-centers-and-emergency-power" rel="noopener" target="_blank">EC&amp;M</a>)</td>
+<td>Typical of a 2–3 OR ophthalmic ASC; simplifies the hybrid design</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Practical siting conclusion.</strong> The suite is on an upper floor of a multi-tenant building. An indoor lithium ESS above 20 kWh would require a dedicated fire-rated room under IFC §1207, which is unrealistic in a leased suite. The realistic options are:</p>
+<ul>
+<li>an <strong>outdoor pad-mounted cabinet</strong> (landlord approval required), or</li>
+<li><strong>point-of-use medical UPS units below 20 kWh each</strong> inside the ORs.</li>
+</ul>
+<hr />
+<h2 id="4-battery-roles-and-illustrative-sizing">4. Battery Roles and Illustrative Sizing</h2>
+<p><em>These kW figures are placeholders to be replaced with interval-meter and branch-panel data. kWh nameplate ≈ usable kWh ÷ (0.90 depth of discharge × 0.95 conversion efficiency) ≈ usable × 1.17.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>What it covers</th>
+<th>Illustrative load × time</th>
+<th>Usable / nameplate</th>
+<th>Fits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A. OR ride-through</strong> (highest clinical value)</td>
+<td>Phaco/vitrectomy consoles, microscopes, monitors, anesthesia workstation, and OR lights through the generator transfer, or long enough to finish a case</td>
+<td>~3–5 kW per OR × 15–30 min</td>
+<td>≤ 5 kWh per OR</td>
+<td>Online double-conversion medical UPS per OR, installed under NFPA 99 and the equipment manufacturer's guidance. Each unit stays under the 20 kWh IFC threshold. Check each console's manual: anesthesia workstations usually carry internal batteries, while many phaco consoles do not</td>
+</tr>
+<tr class="even">
+<td><strong>B. Critical-branch support / generator hybrid</strong></td>
+<td>Life safety + critical branches; lets the generator start late or cycle</td>
+<td>~25 kW × 2 h</td>
+<td>50 / ~58 kWh</td>
+<td>One 55–60 kWh commercial cabinet + 30 kW inverter (Sol-Ark L3 HVR-60 + 30K-3P-208V)</td>
+</tr>
+<tr class="odd">
+<td><strong>C. Whole-suite resilience + demand management</strong></td>
+<td>Adds OR HVAC (high air-change rates and humidity control are usually the dominant loads) and the clinic</td>
+<td>~75 kW × 4 h</td>
+<td>300 / ~350 kWh</td>
+<td>Several L3 racks across 2–3 inverters, <em>or</em> one 480 V C&amp;I cabinet (Sungrow 255CS ×1–2, Fortress eSpire Mini). Must be outdoors</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-commercial-ul-9540-systems-compared">5. Commercial UL 9540 Systems Compared</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>System</th>
+<th>Capacity / power</th>
+<th>Voltage</th>
+<th>UL status (verify certificate)</th>
+<th>Price seen</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Sol-Ark L3 HVR-60</strong> (outdoor) / <strong>L3 HV-40, HV-60</strong> (indoor)</td>
+<td>61.44 kWh nameplate (55.3 usable) per HVR rack; 40.96 kWh HV-40. Up to 6 HVR racks (~369 kWh) per inverter; 30 kW (208 V) or 60 kW (480 V) inverters (<a href="https://sol-ark.com/commercial-energy-solutions/l3-series-lithium-battery-energy-storage/hvr-outdoor-battery/" rel="noopener" target="_blank">Sol-Ark</a>, <a href="https://sol-ark.com/wp-content/uploads/2024/05/SK150-0021-008_L3_Series_208V_Datasheet.pdf" rel="noopener" target="_blank">datasheet</a>)</td>
+<td><strong>208 V native</strong> (30K) or 480 V (60K)</td>
+<td>UL 9540 <strong>3rd Ed.</strong> system listing by SGS (<a href="https://sol-ark.com/wp-content/uploads/2024/06/L3_HVR_UL9540_Certificate_of_Compliance.pdf" rel="noopener" target="_blank">certificate</a>)</td>
+<td>L3 HV-60 + 60K inverter: <strong>~$26,400</strong> (~$430/kWh incl. inverter, hardware only) (<a href="https://thesolarstore.com/products/sol-ark-l3-hv-60kwh-60k-commercial-indoor-energy-storage-system" rel="noopener" target="_blank">The Solar Store</a>)</td>
+<td>Best fit for <strong>Role B</strong>. Native 208 V avoids a transformer. Generator-integration features are standard on Sol-Ark. 10-yr / 196 MWh warranty (<a href="https://www.solarelectricsupply.com/commercial-solar-systems/208v-commercial-battery-energy-storage-systems" rel="noopener" target="_blank">SES</a>)</td>
+</tr>
+<tr class="even">
+<td><strong>Pytes HV48100</strong> (8S/12S indoor; SE outdoor with integrated suppression)</td>
+<td>Up to 6 cabinets (240–360 kWh) per inverter</td>
+<td>Pairs with Sol-Ark 60K-3P-480V, Solis 3-phase</td>
+<td><strong>UL 9540 Ed. 3</strong> for named inverter pairings (<a href="https://www.solar-electric.com/lib/wind-sun/pytes-hv-series-guide.pdf" rel="noopener" target="_blank">Pytes guide</a>)</td>
+<td>Quote</td>
+<td>Alternative battery on the Sol-Ark 480 V platform</td>
+</tr>
+<tr class="odd">
+<td><strong>Fortress eSpire Nano</strong> (FP-Nano-S12-O)</td>
+<td>61.44 kWh, outdoor, integrated HVAC and fire detection</td>
+<td>HV DC; needs a compatible inverter</td>
+<td>UL 1973, <strong>UL 9540</strong>, 9540A (<a href="https://www.solar-electric.com/fortress-power-fp-nano-s12-o-60kw-outdoor-battery-modular.html" rel="noopener" target="_blank">listing</a>)</td>
+<td><strong>$37,320</strong> battery only (~$607/kWh)</td>
+<td>10 yr / 70% at 8,000 cycles</td>
+</tr>
+<tr class="even">
+<td><strong>Fortress eSpire Mini 90</strong></td>
+<td>90 kW / 184 kWh (to 266 kWh; 532 kWh with 2 units)</td>
+<td><strong>480 V</strong>; 208 V needs a step-down transformer</td>
+<td>UL 9540, 9540A, 1973, 1741-SB (<a href="https://www.solar-electric.com/fortress-espire-mini-90-ess-cabinet-outdoor-hybrid-energy-storage-system.html" rel="noopener" target="_blank">listing</a>)</td>
+<td>Quote</td>
+<td>Role C, all-in-one, if the building has 480 V service</td>
+</tr>
+<tr class="odd">
+<td><strong>Sungrow PowerStack 255CS</strong></td>
+<td>125 kVA / 257 kWh, liquid-cooled, all-in-one</td>
+<td><strong>480 V</strong></td>
+<td>UL 9540, UL 9540A, NFPA 855/69 compliant (<a href="https://info-support.sungrowpower.com/application/pdf/2025/06/05/DS_20250416_ST255CS-2H-US_Datasheet_V1_EN.pdf" rel="noopener" target="_blank">datasheet</a>)</td>
+<td>Quote</td>
+<td>Grid-forming, black-start capable. Chinese manufacturer: check FEOC eligibility for the 48E credit (Section 6)</td>
+</tr>
+<tr class="even">
+<td><strong>Discover AES CAB-210</strong></td>
+<td>212 kWh nameplate / 209 kWh usable, outdoor</td>
+<td><strong>208 V 3-phase</strong> (<a href="https://www.solar-electric.com/discover-energy-system-cab-210hv-outdoor-ci-energy-storage-cabinet.html" rel="noopener" target="_blank">listing</a>)</td>
+<td>UL 9540 status not stated in listing; <strong>verify</strong></td>
+<td>Quote</td>
+<td>Role C option native to 208 V</td>
+</tr>
+<tr class="odd">
+<td><strong>Enphase IQ Battery C80</strong> <em>(pre-order; ships H1 2027)</em></td>
+<td>80 kWh usable; <strong>33 kVA @ 208 V</strong> or 40 kVA @ 480 V; scales to 2 MWh (<a href="https://www.solarpowerworldonline.com/2026/08/enphase-shipping-its-1st-commercial-batteries-in-2027/" rel="noopener" target="_blank">Solar Power World</a>)</td>
+<td>208 V or 480 V, AC-coupled</td>
+<td>Announced as UL 3141 and <strong>UL 9540A</strong>; a <strong>UL 9540 listing has not been announced</strong></td>
+<td>Not published</td>
+<td>15 yr / 7,000 cycles (<a href="https://www.pv-magazine.com/2026/08/25/enphase-enters-commercial-battery-storage-market-announces-iq-battery-c80/" rel="noopener" target="_blank">pv magazine</a>). U.S.-made, stated FEOC-compliant. Do not specify until it is UL 9540 listed and shipping</td>
+</tr>
+<tr class="even">
+<td><em>Light-commercial alternatives</em></td>
+<td>FranklinWH aPower 2 (supports 120/208 V; 15 kWh / 10 kW per unit) and EcoFlow OCEAN Pro (24 kW)</td>
+<td>Single-phase only</td>
+<td>UL 9540</td>
+<td>See residential report</td>
+<td>Workable only for a single-phase subpanel, e.g., Role A/B loads on two legs of a 208 V service</td>
+</tr>
+<tr class="odd">
+<td><em>Out of scale</em></td>
+<td>Tesla Megapack and other utility-class containers</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>MWh-class; not appropriate for one suite</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-incentives-and-economics-business-owner">6. Incentives and Economics (Business Owner)</h2>
+<ul>
+<li><strong>Federal ITC (§48E).</strong> Unlike homeowners, a business that owns a battery can still claim the investment credit. For systems under 1 MW the base credit is 30% (<a href="https://www.seia.org/initiatives/tax-policy" rel="noopener" target="_blank">SEIA</a>). The OBBBA placed-in-service deadline does not apply to storage (<a href="https://seia.org/wp-content/uploads/2025/07/OBBB-fact-sheet_july-2025.pdf" rel="noopener" target="_blank">SEIA fact sheet</a>). However, OBBBA <strong>foreign-entity-of-concern (FEOC)</strong> rules apply to storage projects starting construction after 2025 (<a href="https://mn.gov/commerce-stat/energy/pay-resources/2_One%20Big%20Beautiful%20Bill%20%28OBBB%29%20Act%20%28H.R.1%29%20FINAL.pdf" rel="noopener" target="_blank">Deloitte summary</a>). Have the tax advisor confirm eligibility for the specific make before purchase.</li>
+<li><strong>RMP Wattsmart Battery (commercial).</strong> Residential and commercial incentives were revised <strong>effective June 15, 2026</strong> (<a href="https://grantedai.com/grants/wattsmart-battery-program-rocky-mountain-power-ea4bdcfb" rel="noopener" target="_blank">summary</a>). Get the current commercial schedule from RMP. Earlier program materials cited $600/kW for commercial batteries (<a href="https://www.utah.gov/pmn/files/877173.pdf" rel="noopener" target="_blank">Utah PMN</a>). Enrolling gives RMP dispatch rights, so the <em>reserved</em> state of charge for medical backup must be written into the enrollment.</li>
+<li><strong>Demand charges.</strong> Peak shaving on the commercial tariff is the main recurring revenue stream for Roles B and C. Quantify it from 15-minute interval data before committing.</li>
+</ul>
+<hr />
+<h2 id="7-recommendation">7. Recommendation</h2>
+<ol type="1">
+<li><strong>Start with Role A.</strong> An online medical-grade UPS in each OR addresses the dominant clinical risk at the lowest cost, with no fire-code battery room and no landlord negotiation. Have the biomedical engineer confirm runtime against each console's power draw.</li>
+<li><strong>Add Role B if the interval data supports it.</strong> A <strong>Sol-Ark 30K-3P-208V + L3 HVR-60</strong> (outdoor, UL 9540 3rd Ed.), coordinated with the existing generator and ATS by the electrical engineer of record.
+<ul>
+<li>Gives about 2 hours of critical-branch support, generator-hybrid operation, and demand shaving.</li>
+<li>Hardware is roughly $30–40k before installation, 48E credit, and incentives.</li>
+</ul></li>
+<li><strong>Pursue Role C or a generator replacement only if</strong> Utah DHHS grants a variance from R432-13-5, <em>and</em> the facility elects the CMS QSO-23-11 waiver with full NFPA 99-2021 and NEC-2023 compliance documentation. Expect a microgrid-scale project (≥300 kWh, 480 V, commissioning agent) rather than a product purchase.</li>
+</ol>
+<hr />
+<h2 id="8-finding-ul-9540-listed-commercial-systems">8. Finding UL 9540-Listed Commercial Systems</h2>
+<p>The sources are the same as in the residential report: <strong>UL Product iQ</strong> (category FTBW; UL Solutions certifications only) and the <strong>CEC Solar Equipment Lists, Energy Storage System list</strong>, which accepts any OSHA-recognized lab.</p>
+<p>For commercial projects, also request two documents from each vendor: the <strong>UL 9540A test report</strong>, which the fire marshal will use under IFC §1207 to approve unit spacing and the &gt;50 kWh cabinets, and a site-specific hazard mitigation analysis.</p>
+</article>
+</div></main>
+<footer><div class="wrap">Planning-level review, December 2026. Not an engineering design or legal opinion. Verify certifications, codes, and prices with the manufacturer, the AHJ, and your engineer of record. Source Markdown is in <a href="https://github.com/dmhenke/BackupBattery/tree/main/reports">/reports</a>.</div></footer>
+</body>
+</html>
