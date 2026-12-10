@@ -75,16 +75,67 @@
 | **Sungrow PowerStack 255CS** | 125 kVA / 257 kWh, liquid-cooled, all-in-one | **480 V** | UL 9540, UL 9540A, NFPA 855/69 compliant ([datasheet](https://info-support.sungrowpower.com/application/pdf/2025/06/05/DS_20250416_ST255CS-2H-US_Datasheet_V1_EN.pdf)) | Quote | Grid-forming, black-start capable. Chinese manufacturer: check FEOC eligibility for the 48E credit (Section 6) |
 | **Discover AES CAB-210** | 212 kWh nameplate / 209 kWh usable, outdoor | **208 V 3-phase** ([listing](https://www.solar-electric.com/discover-energy-system-cab-210hv-outdoor-ci-energy-storage-cabinet.html)) | UL 9540 status not stated in listing; **verify** | Quote | Role C option native to 208 V |
 | **Enphase IQ Battery C80** *(pre-order; ships H1 2027)* | 80 kWh usable; **33 kVA @ 208 V** or 40 kVA @ 480 V; scales to 2 MWh ([Solar Power World](https://www.solarpowerworldonline.com/2026/08/enphase-shipping-its-1st-commercial-batteries-in-2027/)) | 208 V or 480 V, AC-coupled | Announced as UL 3141 and **UL 9540A**; a **UL 9540 listing has not been announced** | Not published | 15 yr / 7,000 cycles ([pv magazine](https://www.pv-magazine.com/2026/08/25/enphase-enters-commercial-battery-storage-market-announces-iq-battery-c80/)). U.S.-made, stated FEOC-compliant. Do not specify until it is UL 9540 listed and shipping |
+| **EG4 XR 60** *(new; see 5a)* | 60 kWh usable / 15 kW battery-only; up to 3 in parallel | **120/240 V split-phase** | UL 9540 / 9540A listed by dealers; Fit Guide says final documents pending | **$20,499** incl. GridBOSS (~$342/kWh incl. inverter) | All-in-one; domestic-content / FEOC-compliant per EG4. Best $/kWh for single-phase small business |
 | *Light-commercial alternatives* | FranklinWH aPower 2 (supports 120/208 V; 15 kWh / 10 kW per unit) and EcoFlow OCEAN Pro (24 kW) | Single-phase only | UL 9540 | See residential report | Workable only for a single-phase subpanel, e.g., Role A/B loads on two legs of a 208 V service |
 | *Out of scale* | Tesla Megapack and other utility-class containers | — | — | — | MWh-class; not appropriate for one suite |
 
+### 5a. EG4 XR 60 for Small-Business Use
+
+*Assumes EG4's UL 9540 / 9540A certification is finalized as listed. As of Dec 2026 the Fit Guide still says "final certification documents are pending" ([Off Grid Source](https://offgridsource.com/products/eg4-xr-60-all-in-one-energy-storage-system-60kwh-lithium-battery-nema-3r-15kw-120-240vac-w-26kw-mppt)).*
+
+| Attribute | EG4 XR 60 |
+|---|---|
+| Configuration | All-in-one: 60 kWh usable LFP (LG Energy Solution cells, Michigan-made), 16 kW hybrid inverter, energy management; NEMA 3R; outdoor ground mount only |
+| Power | **15 kW** continuous on battery; 18 kW with PV; 26 kW PV input over 3 MPPTs; 160 A LRA for 1 s; 80 A generator input; 100 A bypass |
+| Voltage | **120/240 V split-phase only.** No 208 V three-phase |
+| Scaling | Up to **3 units in parallel** (45 kW / 180 kWh) |
+| Physical | 1,584 lb; ~8 ft tall; −13 °F to 104 °F operating; below 6,562 ft altitude |
+| Warranty | 15 yr / 272 MWh |
+| Price | **$20,499** with GridBOSS MID v3.1 (≈ **$342 per usable kWh**, inverter included) ([Signature Solar](https://signaturesolar.com/eg4-xr-60-all-in-one-energy-storage-system/), [ShopSolarKits](https://shopsolarkits.com/products/eg4-xr-60)) |
+| Tax-credit positioning | Marketed as "Domestic Content Eligible · FEOC Compliance" ([Signature Solar](https://signaturesolar.com/xr60-for-installers/)). EG4 has a 13.5 GWh supply agreement for Michigan-made LG cells ([Solar Power World](https://www.solarpowerworldonline.com/2025/10/eg4-meets-the-moment-in-solar-with-budget-friendly-off-grid-products/)) |
+
+**Where it fits, and where it does not:**
+
+- **Good fit: small businesses with 120/240 V single-phase service.** Examples are a clinic, a dental or optometry office, a retail store, or a light-industrial unit. It costs roughly half as much per kWh as the C&I cabinets above, needs no separate inverter, and can be ordered off the shelf.
+- **Conditional fit: Suite 200/300 as business-continuity backup.** It can cover non-EES loads such as the Utah Eye Centers clinic, IT/EHR servers, phones, and selected HVAC. It can also cover Role B loads, but only on a dedicated single-phase subpanel.
+  - **Voltage engineering.** A 208Y/120 V building needs a 208→120/240 V isolation transformer on the XR 60's grid side. Two legs of a 208 V service will not do.
+  - **Capacity vs. power.** 60 kWh covers the Role B example (25 kW × 2 h = 50 kWh) on energy, but 15 kW is below 25 kW on power. Two units in parallel (30 kW / 120 kWh) close that gap.
+  - **Fire code.** Under 2021 IFC §1207, one 60 kWh enclosure exceeds the 50 kWh nonresidential unit size. It is permittable only with UL 9540A data and fire-marshal approval of the separation distances. Outdoor siting helps.
+- **Not a fit: replacing the ASC generator, or feeding the EES directly.** Utah R432-13-5 still requires the generator. Tying any ESS into the life safety or critical branches requires an NFPA 99 / NEC Art. 517 design by the engineer of record. Keep the XR 60 on normal-power or business-continuity loads unless that design exists.
+
 ---
 
-## 6. Incentives and Economics (Business Owner)
+## 6. Incentives and Economics for a Business Owner
 
-- **Federal ITC (§48E).** Unlike homeowners, a business that owns a battery can still claim the investment credit. For systems under 1 MW the base credit is 30% ([SEIA](https://www.seia.org/initiatives/tax-policy)). The OBBBA placed-in-service deadline does not apply to storage ([SEIA fact sheet](https://seia.org/wp-content/uploads/2025/07/OBBB-fact-sheet_july-2025.pdf)). However, OBBBA **foreign-entity-of-concern (FEOC)** rules apply to storage projects starting construction after 2025 ([Deloitte summary](https://mn.gov/commerce-stat/energy/pay-resources/2_One%20Big%20Beautiful%20Bill%20%28OBBB%29%20Act%20%28H.R.1%29%20FINAL.pdf)). Have the tax advisor confirm eligibility for the specific make before purchase.
-- **RMP Wattsmart Battery (commercial).** Residential and commercial incentives were revised **effective June 15, 2026** ([summary](https://grantedai.com/grants/wattsmart-battery-program-rocky-mountain-power-ea4bdcfb)). Get the current commercial schedule from RMP. Earlier program materials cited $600/kW for commercial batteries ([Utah PMN](https://www.utah.gov/pmn/files/877173.pdf)). Enrolling gives RMP dispatch rights, so the *reserved* state of charge for medical backup must be written into the enrollment.
-- **Demand charges.** Peak shaving on the commercial tariff is the main recurring revenue stream for Roles B and C. Quantify it from 15-minute interval data before committing.
+### 6a. What a business can claim (Utah, Dec 2026)
+
+| Incentive | Amount | Applies to XR 60? | Notes |
+|---|---|---|---|
+| **Federal §48E investment tax credit** | **30%** base (projects < 1 MW, so no prevailing-wage test). **+10%** domestic-content bonus; **+10%** energy-community bonus where the site qualifies | Yes, if FEOC/MACR requirements are met. EG4 markets it as compliant and domestic-content eligible | Remains available for storage through 2033; the 2027 placed-in-service cutoff applies to solar, not storage ([Real Estate Roundtable](https://www.rer.org/wp-content/uploads/Clean-Energy-Tax-Incentives-and-the-One-Big-Beautiful-Bill-OB3-Act.pdf), [SEIA](https://seia.org/wp-content/uploads/2025/07/OBBB-fact-sheet_july-2025.pdf)). FEOC material-assistance rules apply to storage beginning construction after 2025 ([MN Commerce](https://mn.gov/commerce-stat/energy/pay-resources/4_Key%20Provisions%20%E2%80%93%20Prohibited%20Foreign%20Entities_07.10.25.pdf)). Obtain the manufacturer's MACR / domestic-content certification letter before purchase |
+| **100% bonus depreciation (§168(k))** | Full first-year write-off of depreciable basis | Yes | Permanently restored for property acquired after Jan 19, 2025 ([Bloomberg Tax](https://pro.bloombergtax.com/insights/fixed-assets/bonus-depreciation-strategy-for-2026-and-beyond)). Energy property under §48E remains eligible, and the credit and bonus depreciation can be stacked ([Eide Bailly](https://www.eidebailly.com/insights/alerts/2025/obbb-energy-credits), [RER](https://www.rer.org/wp-content/uploads/Clean-Energy-Tax-Incentives-and-the-One-Big-Beautiful-Bill-OB3-Act.pdf)). Depreciable basis is reduced by 50% of the ITC |
+| **RMP Wattsmart Battery, commercial** | **$200/kW** upfront for systems up to 30 kW; larger systems need pre-approval and a custom offer. Plus a $15/kW annual bill credit from year 2 | Likely ~$3,000 (15 kW). The incentive is based on the inverter's continuous output ([Fortress Power](https://www.fortresspower.com/energybroker/rocky-mountain-power-wattsmart-battery-program/)) | The program targets customers with on-site solar ([RMP trade-ally guide](https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/savings-energy-choices/wattsmart-batteries/RMP_BatteryStorageProgram_vendor_FINAL.pdf)), and the XR 60 must be on RMP's qualifying-equipment list (it is new). RMP gets dispatch rights, so write the reserved backup state of charge into the enrollment ([RMP program sheet](https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/savings-energy-choices/wattsmart-batteries/RMP_BatteryStorageProgram_customer_FINAL.pdf)) |
+| **Utah Renewable Energy Systems Tax Credit (RESTC)** | — | **No** | Batteries are not eligible ([Utah Office of Energy Development](https://energy.utah.gov/wp-content/uploads/RESTC-Flyer.pdf)). The commercial RESTC expires for systems placed in service after Jan 1, 2028 ([OED](https://energy.utah.gov/?p=111)) |
+| **Tax-exempt owners** (nonprofit or government clinics) | §48E via **elective (direct) pay** | Yes | Turns the credit into a cash payment |
+| **Demand-charge savings** | Site-specific | Yes | The main recurring value on RMP commercial schedules. Quantify it from 15-minute interval data |
+
+### 6b. Illustrative net cost: one EG4 XR 60 owned by a taxable business
+
+*Assumptions (replace with real quotes):*
+- Installed cost **$30,000**: $20,499 hardware plus ~$9,500 for pad, isolation transformer, electrical, and permits.
+- RMP incentive $3,000.
+- Federal tax only; Utah income tax and the tax treatment of the utility incentive are not modeled.
+- Net = cost − ITC − RMP − (basis × marginal rate), where basis = cost − 0.5 × ITC.
+
+| ITC rate | Marginal tax rate | ITC | Depreciation tax value | **Net cost** | **Net $/usable kWh** |
+|---|---|---|---|---|---|
+| 30% | 21% (C-corp) | $9,000 | $5,355 | **$12,645** | **$211** |
+| 30% | 24% | $9,000 | $6,120 | **$11,880** | **$198** |
+| 30% | 37% | $9,000 | $9,435 | **$8,565** | **$143** |
+| 40% (+ domestic content) | 21% | $12,000 | $5,040 | **$9,960** | **$166** |
+| 40% | 24% | $12,000 | $5,760 | **$9,240** | **$154** |
+| 40% | 37% | $12,000 | $8,880 | **$6,120** | **$102** |
+
+**Result:** after incentives, a business pays roughly **$6k–$13k** for 60 kWh / 15 kW of backup, about 20–42% of the assumed $30,000 installed cost. A homeowner buying the same unit gets only the Wattsmart residential incentive (up to $2,000), because §25D has expired. These are deterministic scenarios, not statistical estimates. The ranges reflect the assumption sets above, not sampling uncertainty. Confirm all figures with a CPA before purchase.
 
 ---
 
@@ -94,6 +145,7 @@
 2. **Add Role B if the interval data supports it.** A **Sol-Ark 30K-3P-208V + L3 HVR-60** (outdoor, UL 9540 3rd Ed.), coordinated with the existing generator and ATS by the electrical engineer of record.
    - Gives about 2 hours of critical-branch support, generator-hybrid operation, and demand shaving.
    - Hardware is roughly $30–40k before installation, 48E credit, and incentives.
+   - **Lower-cost alternative, once its certification is final:** **two EG4 XR 60s** (30 kW / 120 kWh, ~$41k hardware) on a dedicated 120/240 V subpanel behind an isolation transformer. Use them for business-continuity loads, not EES branches (Section 5a).
 3. **Pursue Role C or a generator replacement only if** Utah DHHS grants a variance from R432-13-5, *and* the facility elects the CMS QSO-23-11 waiver with full NFPA 99-2021 and NEC-2023 compliance documentation. Expect a microgrid-scale project (≥300 kWh, 480 V, commissioning agent) rather than a product purchase.
 
 ---

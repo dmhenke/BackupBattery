@@ -118,7 +118,7 @@ index_body = """
   <div class="card">
     <span class="tag">Commercial / health care</span>
     <h2>Surgery Center Backup Power</h2>
-    <p>Why a Utah-licensed ASC still needs an on-site generator, where batteries add value (OR ride-through, generator hybrid, demand shaving), illustrative sizing, and a comparison of commercial UL 9540 systems (Sol-Ark L3, Fortress eSpire, Sungrow PowerStack, Enphase IQ C80, and others).</p>
+    <p>Why a Utah-licensed ASC still needs an on-site generator, where batteries add value (OR ride-through, generator hybrid, demand shaving), illustrative sizing, and a comparison of commercial UL 9540 systems (Sol-Ark L3, Fortress eSpire, Sungrow PowerStack, Enphase IQ C80, EG4 XR 60, and others), plus business tax credits and rebates.</p>
     <a class="go" href="asc.html">Read the ASC review &rarr;</a>
   </div>
   <div class="card">
@@ -134,6 +134,7 @@ index_body = """
 <li><strong>Residential limits (Utah IRC R328):</strong> 20 kWh per unit; 40 kWh aggregate in utility spaces; 80 kWh in garages, on exterior walls, or outdoors.</li>
 <li><strong>Commercial limits (2021 IFC &sect;1207):</strong> applies to lithium-ion ESS above 20 kWh. Nonresidential units are limited to 50 kWh with 3 ft spacing unless UL 9540A data supports otherwise.</li>
 <li><strong>Health care:</strong> Utah licensing rules require an on-site generator for ambulatory surgery centers, so batteries supplement it rather than replace it.</li>
+<li><strong>Business vs. homeowner incentives:</strong> a business-owned battery can still claim the 30% &sect;48E credit (+10% domestic content where eligible) plus 100% bonus depreciation and RMP's $200/kW commercial Wattsmart incentive. Homeowners lost &sect;25D after 2025. Example: an EG4 XR 60 (60 kWh) nets roughly $6k&ndash;$13k after incentives for a taxable business.</li>
 <li><strong>Listing lookup:</strong> use UL Product iQ (category FTBW) together with the California Energy Commission Energy Storage System list, which accepts any OSHA-recognized testing lab.</li>
 </ul>
 <p class="note">Prepared December 2026. Prices and incentive terms change often. Each report cites its sources inline.</p>
